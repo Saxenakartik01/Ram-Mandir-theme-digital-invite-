@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import SkyBirds from './SkyBirds';
 import { playMandirBellSound } from '../utils/sound';
+import { assetUrl } from '../utils/assetUrl';
 
 interface IntroPageProps {
   onOpenStart: () => void;
@@ -10,7 +11,9 @@ interface IntroPageProps {
 
 export default function IntroPage({ onOpenStart, onHeroReveal, onComplete }: IntroPageProps) {
   const [phase, setPhase] = useState<'idle' | 'opening' | 'fading'>('idle');
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const timersRef = useRef<number[]>([]);
+  const revealedRef = useRef(false);
 
   useEffect(() => {
     const timers = timersRef.current;
@@ -19,6 +22,18 @@ export default function IntroPage({ onOpenStart, onHeroReveal, onComplete }: Int
     };
   }, []);
 
+  const triggerReveal = () => {
+    if (revealedRef.current) return;
+    revealedRef.current = true;
+    setPhase('fading');
+    onHeroReveal();
+
+    const doneTimer = window.setTimeout(() => {
+      onComplete();
+    }, 1250);
+    timersRef.current.push(doneTimer);
+  };
+
   const handleOpen = () => {
     if (phase !== 'idle') return;
 
@@ -26,16 +41,23 @@ export default function IntroPage({ onOpenStart, onHeroReveal, onComplete }: Int
     onOpenStart();
     setPhase('opening');
 
-    const revealTimer = window.setTimeout(() => {
-      setPhase('fading');
-      onHeroReveal();
-    }, 1250);
+    const video = videoRef.current;
+    if (video) {
+      video.currentTime = 0;
+      const playPromise = video.play();
+      if (playPromise) {
+        playPromise.catch(() => {
+          // Fallback timer below will still reveal the invitation
+        });
+      }
+    }
 
-    const doneTimer = window.setTimeout(() => {
-      onComplete();
-    }, 2500);
+    // Fallback reveal in case video playback stalls or is blocked
+    const fallbackRevealTimer = window.setTimeout(() => {
+      triggerReveal();
+    }, 3200);
 
-    timersRef.current.push(revealTimer, doneTimer);
+    timersRef.current.push(fallbackRevealTimer);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -57,40 +79,52 @@ export default function IntroPage({ onOpenStart, onHeroReveal, onComplete }: Int
       aria-label="Tap anywhere to open wedding invitation"
     >
       <div className="intro-column">
-        <div className="intro-zoom-wrap">
-          <div className="intro-ambient-stage">
-            <div className="intro-scene">
-              <img
-                className="intro-bg-img"
-                src="/images/intro-gate-bg.avif"
-                alt="Temple wedding entrance gate"
-                fetchPriority="high"
-              />
-              <SkyBirds className="intro-birds" />
-              <img
-                className={`intro-bell intro-bell-left${isOpening ? ' is-ringing' : ''}`}
-                src="/images/intro-bell-left.avif"
-                alt=""
-                aria-hidden="true"
-              />
-              <img
-                className={`intro-bell intro-bell-right${isOpening ? ' is-ringing' : ''}`}
-                src="/images/intro-bell-right.avif"
-                alt=""
-                aria-hidden="true"
-              />
-              <div className={`intro-couple-names${isOpening ? ' is-hidden' : ''}`}>
-                <span>Rohan</span>
-                <em>weds</em>
-                <span>Sapna</span>
-              </div>
-            </div>
-            <img
-              className="intro-floor-ext"
-              src="/images/intro-floor-ext.avif"
-              alt=""
-              aria-hidden="true"
-            />
+        <div className="intro-scene">
+          <video
+            ref={videoRef}
+            className="intro-video"
+            src={assetUrl('video/intro-entrance.webm')}
+            poster={assetUrl('images/intro-poster.webp')}
+            playsInline
+            muted
+            preload="none"
+            aria-label="Temple wedding entrance"
+            onTimeUpdate={(e) => {
+              const vid = e.currentTarget;
+              if (vid.duration && vid.currentTime >= vid.duration - 1.0) {
+                triggerReveal();
+              }
+            }}
+            onEnded={triggerReveal}
+            onError={triggerReveal}
+          />
+          <SkyBirds className="intro-birds" />
+          <button
+            type="button"
+            className="hero-hanging-bell hero-bell-left"
+            aria-label="Ring left temple bell"
+            onClick={(e) => {
+              e.stopPropagation();
+              playMandirBellSound(0.32);
+            }}
+          >
+            <img src={assetUrl('images/hero-hanging-bell-v2.avif')} alt="" decoding="async" />
+          </button>
+          <button
+            type="button"
+            className="hero-hanging-bell hero-bell-right"
+            aria-label="Ring right temple bell"
+            onClick={(e) => {
+              e.stopPropagation();
+              playMandirBellSound(0.32);
+            }}
+          >
+            <img src={assetUrl('images/hero-hanging-bell-v2.avif')} alt="" decoding="async" />
+          </button>
+          <div className={`intro-couple-names${isOpening ? ' is-hidden' : ''}`}>
+            <span>Rohan</span>
+            <em>weds</em>
+            <span>Sapna</span>
           </div>
         </div>
 

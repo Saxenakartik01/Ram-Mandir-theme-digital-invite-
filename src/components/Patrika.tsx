@@ -1,9 +1,11 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export default function Patrika() {
   return (
     <div className="patrika-copy" id="patrika">
       <div className="patrika-ganesh">
         <p className="devotional">॥ श्री गणेशाय नमः ॥</p>
-        <img src="/images/ganesh.avif" alt="Lord Ganesha" />
+        <img src={assetUrl('images/ganesh.avif')} alt="Lord Ganesha" decoding="async" />
         <p className="sanskrit">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
       </div>
       <p className="eyebrow">With The Heavenly Blessings From</p>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import Patrika from './Patrika';
 import SkyBirds from './SkyBirds';
 import { playMandirBellSound } from '../utils/sound';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -50,16 +51,16 @@ export default function Hero() {
 
   return (
     <section ref={sectionRef} className="hero-section" id="home">
-      <img className="hero-sky-cloud" src="/images/hero-cloud-v5.avif" alt="" aria-hidden="true" />
+      <img className="hero-sky-cloud" src={assetUrl('images/hero-cloud-v5.avif')} alt="" aria-hidden="true" />
       <SkyBirds className="hero-birds" />
-      <img className="hero-top-arch" src="/images/hero-top-arch.avif" alt="" aria-hidden="true" />
+      <img className="hero-top-arch" src={assetUrl('images/hero-top-arch.avif')} alt="" aria-hidden="true" />
       <button
         type="button"
         className="hero-hanging-bell hero-bell-left"
         aria-label="Ring left temple bell"
         onClick={playBellSound}
       >
-        <img src="/images/hero-hanging-bell-v2.avif" alt="" decoding="async" />
+        <img src={assetUrl('images/hero-hanging-bell-v2.avif')} alt="" decoding="async" />
       </button>
       <button
         type="button"
@@ -67,13 +68,13 @@ export default function Hero() {
         aria-label="Ring right temple bell"
         onClick={playBellSound}
       >
-        <img src="/images/hero-hanging-bell-v2.avif" alt="" decoding="async" />
+        <img src={assetUrl('images/hero-hanging-bell-v2.avif')} alt="" decoding="async" />
       </button>
       <div className="hero-content">
         <div className="hero-names"><span>Rohan</span><em>weds</em><span>Sapna</span></div>
       </div>
       <div className="hero-temple-wrap">
-        <img ref={mountainRef} className="hero-mountain-bg" src="/images/hero-mountain-bg-v3.avif" alt="" aria-hidden="true" decoding="async" />
+        <img ref={mountainRef} className="hero-mountain-bg" src={assetUrl('images/hero-mountain-bg-v3.avif')} alt="" aria-hidden="true" decoding="async" />
         <div className="hero-temple-flag" aria-hidden="true">
           <svg className="temple-flag-pole" viewBox="0 0 14 54">
             <defs>
@@ -86,9 +87,9 @@ export default function Hero() {
             <rect x="5" y="5" width="3.6" height="48" rx="1.8" fill="url(#goldPole)" />
             <circle cx="6.8" cy="4" r="2.8" fill="#ffd978" stroke="#9e6014" strokeWidth="0.8" />
           </svg>
-          <img className="temple-flag-img" src="/images/temple-flag.avif" alt="" decoding="async" />
+          <img className="temple-flag-img" src={assetUrl('images/temple-flag-v2.webp')} alt="" decoding="async" />
         </div>
-        <img className="hero-art-bottom" src="/images/hero-bottom-v17.avif" alt="Temple wedding backdrop" decoding="async" />
+        <img className="hero-art-bottom" src={assetUrl('images/hero-bottom-v18.webp')} alt="Temple wedding backdrop" decoding="async" />
         <Patrika />
       </div>
     </section>

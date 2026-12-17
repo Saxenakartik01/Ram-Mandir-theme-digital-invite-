@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 const WHATSAPP_NUMBER = ''; // Add the phone number with country code, without + or spaces.
 const eventOptions = [
@@ -75,7 +76,7 @@ export default function RSVP() {
 
   return (
     <section className="rsvp-section" id="rsvp">
-      <img className="rsvp-frame rsvp-frame-top" src="/images/events-divider-v3.avif" alt="" decoding="async" />
+      <img className="rsvp-frame rsvp-frame-top" src={assetUrl('images/events-divider-v3.avif')} alt="" loading="lazy" decoding="async" />
       <form className="rsvp-form" onSubmit={submitRsvp}>
         <p>Please confirm your presence</p>
         <label className="sr-only" htmlFor="guest-name">Full Name</label>
@@ -132,7 +133,7 @@ export default function RSVP() {
           <span>Send via WhatsApp</span>
         </button>
       </form>
-      <img className="rsvp-frame rsvp-frame-bottom" src="/images/events-divider-v3.avif" alt="" decoding="async" />
+      <img className="rsvp-frame rsvp-frame-bottom" src={assetUrl('images/events-divider-v3.avif')} alt="" loading="lazy" decoding="async" />
     </section>
   );
 }

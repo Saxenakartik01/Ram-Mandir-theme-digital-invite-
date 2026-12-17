@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { assetUrl } from './utils/assetUrl';
 import IntroPage from './components/IntroPage';
 import Hero from './components/Hero';
 import Events from './components/Events';
@@ -140,10 +141,10 @@ export default function App() {
     const step = (now: number) => {
       const dt = lastTime ? Math.min((now - lastTime) / 16.667, 3) : 1;
       lastTime = now;
-      const ease = 1 - Math.pow(1 - 0.072, dt);
+      const ease = 1 - Math.pow(1 - 0.058, dt);
       const diff = targetY - currentY;
       currentY += diff * ease;
-      if (Math.abs(diff) < 0.35) {
+      if (Math.abs(diff) < 0.25) {
         currentY = targetY;
         window.scrollTo(0, currentY);
         isAnimating = false;
@@ -156,13 +157,7 @@ export default function App() {
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey || e.metaKey) return;
-      const scrollBox = (e.target as HTMLElement | null)?.closest('.event-grid');
-      if (scrollBox && scrollBox.scrollHeight > scrollBox.clientHeight) {
-        const canScrollDown = e.deltaY > 0 && scrollBox.scrollTop + scrollBox.clientHeight < scrollBox.scrollHeight - 1;
-        const canScrollUp = e.deltaY < 0 && scrollBox.scrollTop > 1;
-        if (canScrollDown || canScrollUp) return;
-      }
+      if (e.ctrlKey || e.metaKey || e.deltaY === 0) return;
       e.preventDefault();
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (!isAnimating) {
@@ -170,7 +165,7 @@ export default function App() {
         targetY = currentY;
       }
       const rawDelta = e.deltaMode === 1 ? e.deltaY * 28 : e.deltaY;
-      const singleScroll = Math.max(-90, Math.min(90, rawDelta * 0.62));
+      const singleScroll = Math.max(-80, Math.min(80, rawDelta * 0.55));
       targetY = Math.min(Math.max(targetY + singleScroll, 0), maxScroll);
       if (!isAnimating) {
         isAnimating = true;
@@ -213,9 +208,9 @@ export default function App() {
         <Footer />
         <audio
           ref={audioRef}
-          src="/audio/wedding-music.mp3"
+          src={assetUrl('audio/wedding-music.mp3')}
           loop
-          preload="auto"
+          preload="none"
           onPlay={() => {
             if (!unlockingRef.current) setIsPlaying(true);
           }}

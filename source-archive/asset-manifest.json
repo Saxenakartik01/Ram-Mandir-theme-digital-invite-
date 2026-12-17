@@ -1,0 +1,211 @@
+{
+  "assets": [
+    {
+      "original_path": "public/audio/wedding-music.mp3",
+      "archive_path": "source-archive/originals/audio/wedding-music.mp3",
+      "sha256": "d5d7bb16ab77aab50179cadfc47eff3a4435042256dba3be11319c4ecbcc7415",
+      "bytes": 2635652,
+      "role": "Background wedding soundtrack (started on user tap)",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/couple-diya-lamp.avif",
+      "archive_path": "source-archive/originals/images/couple-diya-lamp.avif",
+      "sha256": "4dab1a249d92223f8c748d1cce56a896e249a1eb801b4c64a979adca6594782b",
+      "bytes": 69117,
+      "role": "BroomBride section diya lamp decoration",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/event-card-v6.avif",
+      "archive_path": "source-archive/originals/images/event-card-v6.avif",
+      "sha256": "f7fa3dae9aaee7a2ca535611008110cca98a8954ff17f152f8041d93c3f3dd3b",
+      "bytes": 189475,
+      "role": "Event card background frame",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/events-bottom-pavilion.avif",
+      "archive_path": "source-archive/originals/images/events-bottom-pavilion.avif",
+      "sha256": "1a0cb49f86e12e9cd6129fcf8893792a2da13b5e4e82eda31576ce1417197ad5",
+      "bytes": 215488,
+      "role": "Events section top pavilion backdrop",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/events-bottom-stage.avif",
+      "archive_path": "source-archive/originals/images/events-bottom-stage.avif",
+      "sha256": "5a22cba7bbf8af60d383d6285ca7865748f74551a9cc9e22674521df676d2fda",
+      "bytes": 113927,
+      "role": "Events section bottom stage",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/events-divider-v3.avif",
+      "archive_path": "source-archive/originals/images/events-divider-v3.avif",
+      "sha256": "cb1ee7337fb7bc55855aed30bfd43fd6bacbfa1283b0e7bfe1197b3bfc00f602",
+      "bytes": 44029,
+      "role": "Divider ornament (BroomBride & RSVP)",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/events-peacock-bg-v5.avif",
+      "archive_path": "source-archive/originals/images/events-peacock-bg-v5.avif",
+      "sha256": "5b1489b8e052ead3bf3a261d138e6d233a9e8b5cff0b01e57015172c634277cb",
+      "bytes": 76937,
+      "role": "Events section peacock parallax backdrop",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/footer-bg-clean-v3.avif",
+      "archive_path": "source-archive/originals/images/footer-bg-clean-v3.avif",
+      "sha256": "df6b978c71d9c63775a409985943310c48c4915da36267ddc700239a0445f0e8",
+      "bytes": 302526,
+      "role": "Footer countdown background",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/ganesh.avif",
+      "archive_path": "source-archive/originals/images/ganesh.avif",
+      "sha256": "2aa1670e82e9fb671dd7cd93ae7788be4ef573ade2e1eb9dab35f238c9348c94",
+      "bytes": 6018,
+      "role": "Patrika Lord Ganesha icon",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/hero-bottom-v17.avif",
+      "archive_path": "source-archive/originals/images/hero-bottom-v17.avif",
+      "sha256": "4aae0469c60a0aea5795ee41c05f3d61aeb1aa9f25dd1cf0a73659e45756c357",
+      "bytes": 154288,
+      "role": "Superseded hero temple backdrop (inactive)",
+      "status": "inactive"
+    },
+    {
+      "original_path": "public/images/hero-bottom-v18.png",
+      "archive_path": "source-archive/originals/images/hero-bottom-v18.png",
+      "sha256": "bdee90aa467a6a5ef25eeb213f16b0725cfef74544a6da0a3e63005ae26b3e21",
+      "bytes": 2206675,
+      "role": "Hero temple wedding backdrop with alpha sky",
+      "status": "active",
+      "dimensions": "666x2000",
+      "format": "PNG",
+      "optimized_path": "public/images/hero-bottom-v18.webp",
+      "optimized_bytes": 184106,
+      "optimized_sha256": "80087f6f2a3355d3656bbe848b287ff1f79eed0dedf3a8ea24546e524806c230",
+      "optimized_format": "WEBP",
+      "optimized_dimensions": "666x2000"
+    },
+    {
+      "original_path": "public/images/hero-cloud-v5.avif",
+      "archive_path": "source-archive/originals/images/hero-cloud-v5.avif",
+      "sha256": "0e004d80f37fd28004aed69f8d545e9e7a6bf9490f3df3b6e58d4d3a2fefa362",
+      "bytes": 121286,
+      "role": "Hero sky clouds",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/hero-hanging-bell-v2.avif",
+      "archive_path": "source-archive/originals/images/hero-hanging-bell-v2.avif",
+      "sha256": "0261a263c3163e898921edadc06b1b5a90f0904676a7c92ccc434167c39915ec",
+      "bytes": 32928,
+      "role": "Hero interactive hanging temple bells",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/hero-mountain-bg-v3.avif",
+      "archive_path": "source-archive/originals/images/hero-mountain-bg-v3.avif",
+      "sha256": "59b68114434b66134dc62809277f01f8fffbc38eb75801621ca1f59b95c0d25c",
+      "bytes": 232094,
+      "role": "Hero parallax mountain background",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/hero-top-arch.avif",
+      "archive_path": "source-archive/originals/images/hero-top-arch.avif",
+      "sha256": "a6cbd4c68ce0307a0801073ea8060471e09c3b084ec545674215933af52fdbf1",
+      "bytes": 96857,
+      "role": "Hero top arch frame",
+      "status": "active"
+    },
+    {
+      "original_path": "public/images/intro-bell-left.avif",
+      "archive_path": "source-archive/originals/images/intro-bell-left.avif",
+      "sha256": "930e1b31f85b27547047e78407dceb6a3785e2ee27865866becbb4e06830ace5",
+      "bytes": 5428,
+      "role": "Intro gate left swinging bell",
+      "status": "inactive"
+    },
+    {
+      "original_path": "public/images/intro-bell-right.avif",
+      "archive_path": "source-archive/originals/images/intro-bell-right.avif",
+      "sha256": "be7cfb72025070861fe630f5202c89d6c6dfe21cd65858e588ab42d54b3fd883",
+      "bytes": 6012,
+      "role": "Intro gate right swinging bell",
+      "status": "inactive"
+    },
+    {
+      "original_path": "public/images/intro-floor-ext.avif",
+      "archive_path": "source-archive/originals/images/intro-floor-ext.avif",
+      "sha256": "f53c1b2b525d44a6104f4cbb7aa0d8113f9d5e0b8a6f8f42493ac1f80683c203",
+      "bytes": 15950,
+      "role": "Intro gate floor extension",
+      "status": "inactive"
+    },
+    {
+      "original_path": "public/images/intro-gate-bg.avif",
+      "archive_path": "source-archive/originals/images/intro-gate-bg.avif",
+      "sha256": "0198bd879c46157fefe828cd90de67b58e824a14d3389722ad7e9dc687f9314a",
+      "bytes": 168950,
+      "role": "Intro gate entrance background",
+      "status": "inactive"
+    },
+    {
+      "original_path": "public/images/temple-flag-v2.png",
+      "archive_path": "source-archive/originals/images/temple-flag-v2.png",
+      "sha256": "704cc6661d2315492af47a9466d68feb94b635b4bea67a41b646e97a67cd2100",
+      "bytes": 1434531,
+      "role": "Hero animated temple flag (Jai Shri Ram)",
+      "status": "active",
+      "dimensions": "2000x666",
+      "format": "PNG",
+      "optimized_path": "public/images/temple-flag-v2.webp",
+      "optimized_bytes": 12386,
+      "optimized_sha256": "ba83a53bcc2b44cfb13b617f1a59d37df6dad922e3442efe4bb51ddc33d7b260",
+      "optimized_format": "WEBP",
+      "optimized_dimensions": "320x107"
+    },
+    {
+      "original_path": "public/images/temple-flag.avif",
+      "archive_path": "source-archive/originals/images/temple-flag.avif",
+      "sha256": "244496e32c973f26d8202f9f26364da249259ea21ca4e378c60b3e17d88c8ea8",
+      "bytes": 18064,
+      "role": "Superseded hero temple flag (inactive)",
+      "status": "inactive"
+    },
+    {
+      "original_path": "uploaded/intro-entrance.mp4",
+      "archive_path": "source-archive/originals/video/intro-entrance.mp4",
+      "sha256": "fa7b6224cb0558d8d7557c1c586c495b91fe10179de39002e2865da0d94e54e2",
+      "bytes": 6141275,
+      "role": "Intro gate tap-to-play entrance video",
+      "status": "active",
+      "dimensions": "720x1280",
+      "format": "MP4 (H.264 + AAC)",
+      "optimized_path": "public/video/intro-entrance.webm",
+      "optimized_bytes": 1253797,
+      "optimized_sha256": "d0849ee86730431c80314e60bee4e6cfe57812334f2b3c85222b86202d2eff1f",
+      "optimized_format": "WEBM (VP9)",
+      "optimized_dimensions": "720x1280"
+    },
+    {
+      "original_path": "video/intro-entrance.webm#frame0",
+      "archive_path": "source-archive/originals/video/intro-entrance.mp4",
+      "sha256": "e3960e078a8c956983dedd7d9c3f909c327449646094f20ce3dd17b30570dde3",
+      "bytes": 153280,
+      "role": "Intro video first-frame poster",
+      "status": "active",
+      "dimensions": "720x1280",
+      "format": "WEBP"
+    }
+  ]
+}

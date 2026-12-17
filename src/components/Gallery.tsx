@@ -166,7 +166,7 @@ export default function Gallery() {
             key={`${image}-${index}`}
             src={image}
             alt={`Wedding memory ${(index % galleryImages.length) + 1}`}
-            loading="eager"
+            loading="lazy"
             decoding="async"
             draggable={false}
           />

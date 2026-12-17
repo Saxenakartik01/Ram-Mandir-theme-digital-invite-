@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface FlameSpec {
   left: string;
@@ -49,7 +50,7 @@ function HangingDiya({ side }: { side: 'left' | 'right' }) {
       aria-label={`Light ${side} hanging temple diya high`}
       aria-pressed={fireHigh}
     >
-      <img src="/images/couple-diya-lamp.avif" alt="" decoding="async" />
+      <img src={assetUrl('images/couple-diya-lamp.avif')} alt="" loading="lazy" decoding="async" />
       <span className="diya-ambient-glow" aria-hidden="true" />
       {FLAMES.map((flame, idx) => (
         <span
@@ -131,7 +132,7 @@ export default function BroomBride() {
         </div>
       </div>
       <div className="couple-divider" aria-hidden="true">
-        <img src="/images/events-divider-v3.avif" alt="" decoding="async" />
+        <img src={assetUrl('images/events-divider-v3.avif')} alt="" loading="lazy" decoding="async" />
       </div>
     </section>
   );

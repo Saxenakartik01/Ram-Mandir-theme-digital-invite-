@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 const events = [
   'MEHNDI',
@@ -99,15 +100,28 @@ export default function Events() {
     let gridRaf = 0;
     let gridAnimating = false;
     let gridLastTime = 0;
+    let knownMaxScroll = Number.POSITIVE_INFINITY;
+    let lastRawMaxScroll = -1;
+
+    const getEffectiveMaxScroll = () => {
+      if (!gridEl) return 0;
+      const rawMax = gridEl.scrollHeight - gridEl.clientHeight;
+      if (rawMax !== lastRawMaxScroll) {
+        lastRawMaxScroll = rawMax;
+        knownMaxScroll = Number.POSITIVE_INFINITY;
+      }
+      return Math.min(rawMax, knownMaxScroll);
+    };
 
     const stepGrid = (now: number) => {
       if (!gridEl) return;
       const dt = gridLastTime ? Math.min((now - gridLastTime) / 16.667, 3) : 1;
       gridLastTime = now;
-      const ease = 1 - Math.pow(1 - 0.072, dt);
+      const ease = 1 - Math.pow(1 - 0.058, dt);
       const diff = gridTarget - gridCurrent;
       gridCurrent += diff * ease;
-      if (Math.abs(diff) < 0.35) {
+      const maxScroll = getEffectiveMaxScroll();
+      if (Math.abs(diff) < 0.25) {
         gridCurrent = gridTarget;
         gridEl.scrollTop = gridCurrent;
         gridAnimating = false;
@@ -115,16 +129,34 @@ export default function Events() {
         gridLastTime = 0;
         return;
       }
+      const beforeTop = gridEl.scrollTop;
       gridEl.scrollTop = gridCurrent;
+      const afterTop = gridEl.scrollTop;
+      // Detect browser subpixel/zoom clamping so scrolling never traps at the boundary
+      if (
+        (gridTarget >= maxScroll - 0.5 && afterTop === beforeTop && gridCurrent > afterTop + 0.5) ||
+        (gridTarget <= 0.5 && afterTop === beforeTop && gridCurrent < afterTop - 0.5)
+      ) {
+        if (gridTarget >= maxScroll - 0.5) {
+          knownMaxScroll = afterTop;
+        }
+        gridCurrent = afterTop;
+        gridTarget = afterTop;
+        gridAnimating = false;
+        gridRaf = 0;
+        gridLastTime = 0;
+        return;
+      }
       gridRaf = requestAnimationFrame(stepGrid);
     };
 
     const onGridWheel = (e: WheelEvent) => {
-      if (!gridEl || window.matchMedia('(pointer: coarse)').matches) return;
-      const maxScroll = gridEl.scrollHeight - gridEl.clientHeight;
-      if (maxScroll <= 0) return;
-      const canDown = e.deltaY > 0 && gridEl.scrollTop < maxScroll - 1;
-      const canUp = e.deltaY < 0 && gridEl.scrollTop > 1;
+      if (!gridEl || e.ctrlKey || e.metaKey || e.deltaY === 0) return;
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      const maxScroll = getEffectiveMaxScroll();
+      if (maxScroll <= 2) return;
+      const canDown = e.deltaY > 0 && gridEl.scrollTop < maxScroll - 2;
+      const canUp = e.deltaY < 0 && gridEl.scrollTop > 2;
       if (!canDown && !canUp) return;
 
       e.preventDefault();
@@ -134,7 +166,7 @@ export default function Events() {
         gridTarget = gridCurrent;
       }
       const rawDelta = e.deltaMode === 1 ? e.deltaY * 28 : e.deltaY;
-      const stepDelta = Math.max(-90, Math.min(90, rawDelta * 0.62));
+      const stepDelta = Math.max(-80, Math.min(80, rawDelta * 0.55));
       gridTarget = Math.min(Math.max(gridTarget + stepDelta, 0), maxScroll);
       if (!gridAnimating) {
         gridAnimating = true;
@@ -174,9 +206,9 @@ export default function Events() {
       className={`events-section${visible ? ' is-visible' : ''}`}
       id="events"
     >
-      <img ref={pavilionRef} className="events-top-pavilion" src="/images/events-bottom-pavilion.avif" alt="" decoding="async" />
+      <img ref={pavilionRef} className="events-top-pavilion" src={assetUrl('images/events-bottom-pavilion.avif')} alt="" loading="lazy" decoding="async" />
       <div ref={backdropRef} className="events-backdrop">
-        <img className="events-backdrop-img" src="/images/events-peacock-bg-v5.avif" alt="" decoding="async" />
+        <img className="events-backdrop-img" src={assetUrl('images/events-peacock-bg-v5.avif')} alt="" loading="lazy" decoding="async" />
       </div>
       <header className="section-heading events-heading">
         <svg className="events-ornament" viewBox="0 0 240 28" aria-hidden="true">
@@ -235,13 +267,13 @@ export default function Events() {
               key={event}
               style={{ transitionDelay: `${(idx % 2) * 0.1}s` }}
             >
-              <img className="event-card-bg" src="/images/event-card-v6.avif" alt="" decoding="async" />
+              <img className="event-card-bg" src={assetUrl('images/event-card-v6.avif')} alt="" loading="lazy" decoding="async" />
               <div className="event-card-copy">
                 <h3>{event}</h3>
                 <span className="event-card-divider" aria-hidden="true" />
-                <p>20th Jan 2027, Wednesday</p>
-                <p>Jaipur, Rajasthan</p>
+                <p>20th Jan 2027</p>
                 <p className="event-time">6 PM Onwards</p>
+                <p>Jaipur, Rajasthan</p>
               </div>
             </article>
           ))}
@@ -273,7 +305,7 @@ export default function Events() {
         </svg>
       </div>
       <div className="events-stage-frame">
-        <img className="events-bottom-stage" src="/images/events-bottom-stage.avif" alt="" decoding="async" />
+        <img className="events-bottom-stage" src={assetUrl('images/events-bottom-stage.avif')} alt="" loading="lazy" decoding="async" />
       </div>
     </section>
   );
